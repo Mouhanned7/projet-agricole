@@ -281,3 +281,63 @@ html:has(.dash-theme) [class*="bg-forest-950"] {
   --cream-100: #f6f1e5;
   --cream-200: #ece4d2;
 }
+
+/* ---------- Mouvement sur tout le site ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  /* Fondu à chaque changement de page (opacité seule : ne gêne pas les écrans plein écran) */
+  .page-in {
+    animation: page-in 0.5s ease both;
+  }
+  /* Apparition au défilement de chaque bloc de contenu */
+  @supports (animation-timeline: view()) {
+    main :is(section, article, form, table, dl, ol, ul) {
+      animation: rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 40%;
+    }
+    main :is(section, article) :is(section, article, form, table, dl, ol, ul),
+    .dash :is(section, article, form, table, dl, ol, ul) {
+      animation: none;
+    }
+  }
+  /* Survols : les blocs cliquables se soulèvent, les images zooment */
+  main a:is([class*="ring-1"], [class*="rounded-card"], [class*="rounded-2xl"], [class*="rounded-3xl"]) {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+  main a:is([class*="ring-1"], [class*="rounded-card"], [class*="rounded-2xl"], [class*="rounded-3xl"]):hover {
+    transform: translateY(-3px);
+    box-shadow: 0 22px 40px -22px rgba(212, 238, 99, 0.35);
+  }
+  main a:hover img {
+    transform: scale(1.04);
+    transition: transform 0.7s ease;
+  }
+  /* Boutons citron : reflet qui passe au survol */
+  :is(a, button)[class~="bg-forest-900"] {
+    position: relative;
+    overflow: hidden;
+  }
+  :is(a, button)[class~="bg-forest-900"]::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(110deg, transparent 30%, rgba(255, 255, 255, 0.45) 50%, transparent 70%);
+    transform: translateX(-120%);
+    transition: transform 0.7s ease;
+    pointer-events: none;
+  }
+  :is(a, button)[class~="bg-forest-900"]:hover::after {
+    transform: translateX(120%);
+  }
+  /* Lueurs de fond qui bougent lentement */
+  html:has(.dash-theme) main {
+    background-size: 140% 140%;
+    animation: glow 22s ease-in-out infinite alternate;
+  }
+}
+@keyframes page-in {
+  from { opacity: 0; }
+}
+@keyframes glow {
+  to { background-position: 100% 60%; }
+}
