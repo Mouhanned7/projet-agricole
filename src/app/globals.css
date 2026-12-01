@@ -256,8 +256,16 @@ html:has(.dash-theme) :is([class~="bg-white"], [class*="bg-white/8"], [class*="b
   background-color: rgba(18, 32, 19, 0.78);
   backdrop-filter: blur(14px);
 }
-html:has(.dash-theme) [class~="bg-forest-900"] {
+html:has(.dash-theme) :is(a, button, label, span)[class~="bg-forest-900"] {
   background-color: var(--lime);
+}
+/* Grands blocs sombres d'origine (panneaux photo, bandeaux) : restent sombres. */
+html:has(.dash-theme) :is(div, section, aside, article)[class~="bg-forest-900"],
+html:has(.dash-theme) :is(div, section, aside, article)[class~="bg-forest-800"] {
+  background-color: #132114;
+  --cream-50: #fbf8f1;
+  --cream-100: #f6f1e5;
+  --cream-200: #ece4d2;
 }
 html:has(.dash-theme) :is(input, select, textarea) {
   color: var(--ink-900);
@@ -266,4 +274,10 @@ html:has(.dash-theme) main {
   background:
     radial-gradient(ellipse 60% 40% at 85% 0%, rgba(212, 238, 99, 0.08), transparent 70%),
     radial-gradient(ellipse 50% 40% at 0% 100%, rgba(122, 154, 78, 0.12), transparent 70%);
+}
+/* Zones déjà sombres (bandeaux, badges sur photo) : on garde les couleurs claires d'origine. */
+html:has(.dash-theme) [class*="bg-forest-950"] {
+  --cream-50: #fbf8f1;
+  --cream-100: #f6f1e5;
+  --cream-200: #ece4d2;
 }

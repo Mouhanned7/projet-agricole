@@ -29,7 +29,7 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
   const [session, locale] = await Promise.all([getSession(), getLocale()]);
   return (
     <html lang={locale} dir={locale === "ar" ? "rtl" : "ltr"} data-i18n={locale === "ar" ? "pending" : undefined} suppressHydrationWarning>
-      <body className={`${inter.variable} ${cormorant.variable} ${arabic.variable} antialiased min-h-screen flex flex-col`}>
+      <body className={`${inter.variable} ${cormorant.variable} ${arabic.variable} dash-theme antialiased min-h-screen flex flex-col`}>
         {locale === "ar" && <ArabicTranslator />}
         <NuqsAdapter>
           <SiteHeader />
