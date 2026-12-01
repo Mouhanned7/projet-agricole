@@ -1,3 +1,4 @@
+import { Gauge } from "@/components/dash/charts";
 import { ArrowLeft, Droplets, FileText, Info, Lock, MapPin, Maximize2, Sprout, TreePine } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -65,12 +66,7 @@ function Score({ label, value, help }: { label: string; value: number | null; he
   return (
     <div className="rounded-xl bg-cream-100 p-4">
       <p className="text-xs font-semibold uppercase tracking-wide text-ink-400">{label}</p>
-      <p className="mt-1 text-2xl font-semibold text-forest-900">{value == null ? "—" : `${value}/100`}</p>
-      {value != null && (
-        <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-cream-200" aria-hidden>
-          <span className="block h-full rounded-full bg-olive-600" style={{ width: `${value}%` }} />
-        </div>
-      )}
+      {value == null ? <p className="mt-1 text-2xl font-semibold text-forest-900">—</p> : <div className="mx-auto mt-2 max-w-36"><Gauge value={value} label="sur 100" /></div>}
       <p className="mt-2 text-xs text-ink-600">{help}</p>
     </div>
   );
@@ -101,7 +97,7 @@ export default async function LandPage({ params }: { params: Promise<{ id: strin
   const details = land.offerDetails as Record<string, string | number | boolean | null>;
 
   return (
-    <div className="mx-auto max-w-6xl px-4 py-6 sm:px-6">
+    <div className="dash-theme enter mx-auto max-w-6xl px-4 py-6 sm:px-6">
       <Link href="/catalogue" className="inline-flex items-center gap-1.5 text-sm text-ink-600 hover:text-forest-900">
         <ArrowLeft className="size-4" aria-hidden /> Retour aux résultats
       </Link>

@@ -26,7 +26,7 @@ export default async function HomePage() {
       {/* Héro clair : texte à gauche, grande photo à droite */}
       <section className="relative overflow-hidden bg-gradient-to-b from-cream-50 via-cream-50 to-cream-100">
         <div className="mx-auto grid max-w-7xl items-center gap-10 px-4 pb-16 pt-10 sm:px-6 lg:grid-cols-[1.05fr_1fr] lg:gap-14 lg:pb-24 lg:pt-16">
-          <div>
+          <div className="enter">
             <p className="inline-flex items-center gap-2 rounded-full bg-olive-100 px-3 py-1 text-sm font-medium text-forest-800">
               <Leaf className="size-4" aria-hidden /> Terrains agricoles en Tunisie
             </p>
@@ -61,11 +61,11 @@ export default async function HomePage() {
           </div>
 
           <div className="relative pb-6">
-            <div className="relative aspect-[4/5] overflow-hidden rounded-[2rem] shadow-[0_30px_60px_-30px_rgba(20,35,19,0.5)] sm:aspect-[5/4] lg:aspect-[4/5]">
+            <div className="relative aspect-[4/5] overflow-hidden kenburns rounded-[2rem] shadow-[0_30px_60px_-30px_rgba(20,35,19,0.5)] sm:aspect-[5/4] lg:aspect-[4/5]">
               <Photo k="hero" sizes="(min-width: 1024px) 45vw, 100vw" priority className="object-cover object-[60%_50%]" />
               <div className="absolute inset-0 bg-gradient-to-t from-forest-950/30 via-transparent to-transparent" />
             </div>
-            <div className="absolute -left-4 bottom-0 hidden size-36 overflow-hidden rounded-3xl border-4 border-cream-50 shadow-xl sm:block lg:-left-10 lg:size-44">
+            <div className="float absolute -left-4 bottom-0 hidden size-36 overflow-hidden rounded-3xl border-4 border-cream-50 shadow-xl sm:block lg:-left-10 lg:size-44">
               <Photo k="olives" sizes="180px" />
             </div>
             {featured && (
@@ -88,8 +88,8 @@ export default async function HomePage() {
 
       {/* Choix du profil en un clic (§2) */}
       <section aria-labelledby="profil-titre" className="mx-auto max-w-7xl px-4 py-16 sm:px-6">
-        <h2 id="profil-titre" className="text-center font-serif text-4xl font-semibold text-forest-900">Vous êtes…</h2>
-        <div className="mx-auto mt-10 grid max-w-5xl gap-5 md:grid-cols-2">
+        <h2 id="profil-titre" className="on-scroll text-center font-serif text-4xl font-semibold text-forest-900">Vous êtes…</h2>
+        <div className="mx-auto on-scroll-each mt-10 grid max-w-5xl gap-5 md:grid-cols-2">
           {(
             [
               { href: "/inscription?profil=investisseur", photo: "grove", icon: Search, title: "Investisseur", text: "Trouvez des terrains triés par titre foncier et disponibilité de l'eau, avec des filtres fiables.", cta: "Je cherche un terrain" },
@@ -179,7 +179,7 @@ export default async function HomePage() {
 
       {/* Classement (§5) */}
       <section id="fonctionnement" className="scroll-mt-16 mx-auto max-w-7xl px-4 py-16 sm:px-6">
-        <div className="grid gap-10 lg:grid-cols-[1fr_1.2fr] lg:items-center">
+        <div className="grid gap-10 lg:grid-cols-[1fr_1.2fr] lg:items-center on-scroll-each">
           <div className="relative aspect-[4/3] overflow-hidden rounded-3xl">
             <Photo k="oliveRow" sizes="(min-width: 1024px) 40vw, 100vw" />
           </div>

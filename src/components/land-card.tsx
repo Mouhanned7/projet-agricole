@@ -23,7 +23,7 @@ export function LandCard({ land, index = 0 }: { land: CatalogItem; index?: numbe
   const price = priceLine(land);
   const cover = land.photoUrls[0];
   return (
-    <article className="group relative flex flex-col overflow-hidden rounded-2xl bg-white shadow-[0_1px_2px_rgba(20,35,19,0.05),0_10px_30px_-18px_rgba(20,35,19,0.25)] ring-1 ring-forest-900/8 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_2px_4px_rgba(20,35,19,0.06),0_20px_40px_-18px_rgba(20,35,19,0.35)]">
+    <article className="on-scroll group relative flex flex-col overflow-hidden rounded-2xl bg-white shadow-[0_1px_2px_rgba(20,35,19,0.05),0_10px_30px_-18px_rgba(20,35,19,0.25)] ring-1 ring-forest-900/8 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_2px_4px_rgba(20,35,19,0.06),0_20px_40px_-18px_rgba(20,35,19,0.35)]">
       <div className="relative aspect-[16/10] overflow-hidden bg-cream-200">
         <LandPhoto
           src={cover}

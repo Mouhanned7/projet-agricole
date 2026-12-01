@@ -43,3 +43,6 @@ next-env.d.ts
 
 # build de vérification
 /.next-check/
+
+# Rapport contenant des identifiants de test : jamais commité
+docs/RAPPORT_TEST.*

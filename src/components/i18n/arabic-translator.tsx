@@ -87,8 +87,14 @@ export function ArabicTranslator() {
     // Après l'hydratation complète de React (les pages arrivent en plusieurs morceaux) :
     // modifier le texte trop tôt provoque une erreur d'hydratation et un nouveau rendu.
     let timer = 0;
+    let tries = 0;
+    const hydrated = () =>
+      [...document.querySelectorAll("main button, main a, main p, main span, main div")].every((el) =>
+        el.closest(SKIP) || el.closest(".maplibregl-map") || Object.keys(el).some((k) => k.startsWith("__reactFiber")),
+      );
     const whenIdle = () => {
       timer = window.setTimeout(() => {
+        if (!hydrated() && tries++ < 40) return whenIdle();
         if ("requestIdleCallback" in window) window.requestIdleCallback(start, { timeout: 800 });
         else start();
       }, 250);

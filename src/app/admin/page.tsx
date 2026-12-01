@@ -1,3 +1,5 @@
+import { OBJECTIVE_LABEL } from "@/lib/lands/labels";
+import { Bars, Donut } from "@/components/dash/charts";
 import { AlertTriangle, Flag } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -50,9 +52,16 @@ export default async function AdminHome() {
           </div>
         ))}
       </dl>
-      <p className="text-sm text-ink-600">
-        Terrains publiés par statut de classement : {byRank.map(([r, n]) => `${STATUS_LABEL[r]} ${n}`).join(" · ")}
-      </p>
+      <div className="grid gap-3 md:grid-cols-[auto_1fr]">
+        <div className="rounded-card bg-white p-4 ring-1 ring-forest-900/10">
+          <p className="mb-2 text-sm font-semibold text-ink-900">Terrains publiés par classement</p>
+          <Donut center={String(published.length)} caption="publiés" parts={byRank.map(([r, n], i) => ({ label: STATUS_LABEL[r], value: n, color: ["#d4ee63", "#ffffff", "#6d7a66", "#c9a24b"][i] }))} />
+        </div>
+        <div className="rounded-card bg-white p-4 ring-1 ring-forest-900/10">
+          <p className="mb-2 text-sm font-semibold text-ink-900">Terrains publiés par offre</p>
+          <Bars data={(["sale", "rent", "partnership"] as const).map((o) => ({ label: OBJECTIVE_LABEL[o], value: published.filter((l) => l.objective === o).length }))} />
+        </div>
+      </div>
 
       {!!alerts?.length && (
         <section aria-labelledby="alertes">

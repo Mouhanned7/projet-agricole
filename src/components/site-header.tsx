@@ -11,6 +11,7 @@ import { homeForRoles } from "@/lib/validation/auth";
 
 const NAV = [
   { href: "/catalogue", label: "Terrains" },
+  { href: "/tableau", label: "Tableau de bord" },
   { href: "/carte", label: "Carte" },
   { href: "/#porteurs", label: "Porteurs de terrain" },
   { href: "/#impact", label: "Notre impact" },
